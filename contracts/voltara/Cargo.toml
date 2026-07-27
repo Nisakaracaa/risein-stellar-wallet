@@ -7,7 +7,10 @@ edition = "2021"
 crate-type = ["cdylib"]
 
 [dependencies]
-soroban-sdk = "22.0.0"
+soroban-sdk = "23.0.1"
+
+[dev-dependencies]
+soroban-sdk = { version = "23.0.1", features = ["testutils"] }
 
 [profile.release]
 opt-level = "z"

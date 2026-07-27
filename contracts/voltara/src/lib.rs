@@ -52,3 +52,5 @@ impl VoltaraContract {
         env.storage().instance().get(&DataKey::Points(user)).unwrap_or(0)
     }
 }
+
+mod test;
