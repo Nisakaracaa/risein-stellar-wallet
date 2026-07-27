@@ -2,6 +2,7 @@ import { useState } from "react";
 import { StellarWalletsKit } from "./services/walletKit";
 import * as StellarSdk from "@stellar/stellar-sdk";
 import "./index.css";
+import "./App.css";
 import Wallet from "./components/Wallet";
 import Balance from "./components/Balance";
 import SendXLM from "./components/SendXLM";
