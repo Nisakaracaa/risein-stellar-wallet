@@ -1,2 +1,0 @@
-ChaCha20Rng: ed25519_dalek::rand_core::CryptoRng
-ed25519_dalek::rand_core::CryptoRng
