@@ -1,51 +1,48 @@
 import { useState } from "react";
-import { requestAccess, getAddress } from "@stellar/freighter-api";
+import { StellarWalletsKit } from "./services/walletKit";
 import * as StellarSdk from "@stellar/stellar-sdk";
 import "./index.css";
 import Wallet from "./components/Wallet";
 import Balance from "./components/Balance";
 import SendXLM from "./components/SendXLM";
-
+import StationUpdateForm from "./components/StationUpdateForm";
 function App() {
   const [wallet, setWallet] = useState("");
   const [balance, setBalance] = useState("");
 
-  const connectWallet = async () => {
-    try {
-      await requestAccess();
+ const connectWallet = async () => {
+  try {
+    const { address } = await StellarWalletsKit.authModal();
 
-      const result = await getAddress();
+    if (!address) return;
 
-      if (!result.address) return;
+    setWallet(address);
 
-      setWallet(result.address);
+    const server = new StellarSdk.Horizon.Server(
+      "https://horizon-testnet.stellar.org"
+    );
 
-      const server = new StellarSdk.Horizon.Server(
-        "https://horizon-testnet.stellar.org"
-      );
+    const account = await server.loadAccount(address);
 
-      const account = await server.loadAccount(result.address);
+    const xlmBalance = account.balances.find(
+      (asset) => asset.asset_type === "native"
+    );
 
-      const xlmBalance = account.balances.find(
-        (asset) => asset.asset_type === "native"
-      );
-
-      if (xlmBalance) {
-        setBalance(xlmBalance.balance);
-      }
-    } catch (error) {
-      console.error(error);
+    if (xlmBalance) {
+      setBalance(xlmBalance.balance);
     }
-  };
-
+  } catch (error) {
+    console.error("Wallet connection error:", error);
+  }
+};
   const disconnectWallet = () => {
     setWallet("");
     setBalance("");
   };
 
-  return (
+ return (
     <div className="container">
-      <h1>⭐ Stellar Wallet</h1>
+      <h1>⚡ EV Charge Community</h1>
 
       {!wallet ? (
         <button onClick={connectWallet}>
@@ -54,19 +51,17 @@ function App() {
       ) : (
         <>
           <Wallet wallet={wallet} />
-
           <Balance balance={balance} />
-
           <SendXLM wallet={wallet} />
-
-          <br />
-          <br />
-
           <button onClick={disconnectWallet}>
             Disconnect Wallet
           </button>
         </>
       )}
+
+      <hr />
+
+      <StationUpdateForm wallet={wallet} />
     </div>
   );
 }
