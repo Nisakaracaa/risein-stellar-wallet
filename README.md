@@ -29,7 +29,6 @@ A community-driven platform for EV charging station data: users report new stati
 | `INSUFFICIENT_BALANCE` | Not enough testnet XLM to cover the fee | ✅ Implemented in `contractService.ts`, not triggered live (test wallet funded via Friendbot) |
 
 ### Screenshots
-### Screenshots
 
 **Successful transaction (confirmed on-chain):**
 ![Successful transaction](src/screenshots/success.png)
@@ -39,6 +38,10 @@ A community-driven platform for EV charging station data: users report new stati
 
 **Wallet not connected error:**
 ![Wallet not connected](src/screenshots/wallet-not-connected.png)
+
+**Mobile responsive UI:**
+![Mobile responsive](src/screenshots/mobile-responsive.png)
+
 ## Tech Stack
 - React + TypeScript + Vite
 - `@creit.tech/stellar-wallets-kit` — multi-wallet connection
